@@ -1,3 +1,45 @@
+server:
+  port: 8084
+
 spring:
   application:
     name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: ms-usuario
+          uri: lb://ms-usuario
+          predicates:
+            - Path=/usuarios/**
+#          filters:
+#            - StripPrefix=1
+
+        - id: ms-hotel
+          uri: lb://ms-hotel
+          predicates:
+            - Path=/hoteles/**
+#          filters:
+#            - StripPrefix=1
+
+        - id: ms-calificacion
+          uri: lb://ms-calificacion
+          predicates:
+            - Path=/calificaciones/**
+#          filters:
+#            - StripPrefix=1
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
+    reactor.netty.http.client: INFO
