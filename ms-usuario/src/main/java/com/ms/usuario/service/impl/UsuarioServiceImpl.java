@@ -54,10 +54,10 @@ public class UsuarioServiceImpl implements UsuarioService {
 
         ArrayList<CalificacionDto> calificacionesDelUsuario=restTemplate.
                 getForObject("http://ms-calificacion/calificaciones/usuarios/"+usuario.getUsuarioId(),ArrayList.class);
-        Calificacion[] calificacionesDelUsuario = restTemplate.getForObject("http://CALIFICACION-SERVICE/calificaciones/usuarios/"+usuario.getUsuarioId(),Calificacion[].class);
+        //Calificacion[] calificacionesDelUsuario = restTemplate.getForObject("http://CALIFICACION-SERVICE/calificaciones/usuarios/"+usuario.getUsuarioId(),Calificacion[].class);
         logger.info("{}",calificacionesDelUsuario);
 
-        logger.info("{}",calificacionesDelUsuario);
+       
 //        List<CalificacionDto> calificaciones = Arrays.stream(calificacionesDelUsuario).
 //                collect(Collectors.toList());
 //
