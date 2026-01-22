@@ -1,5 +1,6 @@
 package com.ms.usuario.service.impl;
 
+import com.ms.usuario.external.service.HotelServiceFeing;
 import com.ms.usuario.model.dto.CalificacionDto;
 import com.ms.usuario.model.dto.HotelDto;
 import com.ms.usuario.model.entity.Usuario;
@@ -28,6 +29,8 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Autowired
+    HotelServiceFeing hotelServiceFeing;
 
     @Autowired
     private UsuarioRepository usuarioRepository;
@@ -52,26 +55,35 @@ public class UsuarioServiceImpl implements UsuarioService {
                         new ResourceNotFoundException("Usuario no encontrado con el ID : " + usuarioId));
         // buscar las calificaciones por idUsuario en el ms-calificacion
 
-        ArrayList<CalificacionDto> calificacionesDelUsuario=restTemplate.
-                getForObject("http://ms-calificacion/calificaciones/usuarios/"+usuario.getUsuarioId(),ArrayList.class);
-        //Calificacion[] calificacionesDelUsuario = restTemplate.getForObject("http://CALIFICACION-SERVICE/calificaciones/usuarios/"+usuario.getUsuarioId(),Calificacion[].class);
+//        ArrayList<CalificacionDto> calificacionesDelUsuario=restTemplate.
+//                getForObject("http://ms-calificacion/calificaciones/usuarios/"+usuario.getUsuarioId(),ArrayList.class);
+        CalificacionDto[] calificacionesDelUsuario = restTemplate.getForObject("http://ms-calificacion/calificaciones/usuarios/"+usuario.getUsuarioId(),CalificacionDto[].class);
         logger.info("{}",calificacionesDelUsuario);
 
-       
-//        List<CalificacionDto> calificaciones = Arrays.stream(calificacionesDelUsuario).
-//                collect(Collectors.toList());
+        List<CalificacionDto> calificaciones = Arrays.stream(calificacionesDelUsuario).
+                collect(Collectors.toList());
+
+
+        List<CalificacionDto> listaCalificaciones = calificaciones.stream().
+                map(calificacion -> {
+            System.out.println(calificacion.getHotelId());
+            // ----se implementa REST Template
+//            ResponseEntity<HotelDto> forEntity = restTemplate.
+//                    getForEntity("http://ms-hotel/hoteles/"+calificacion.getHotelId(),HotelDto.class);
 //
-//
-//        List<CalificacionDto> listaCalificaciones = calificaciones.stream().
-//                map(calificacion -> {
-//            System.out.println(calificacion.getHotelId());
-//            ResponseEntity<HotelDto> forEntity = restTemplate.getForEntity("http://ms-hotel/hoteles/"+calificacion.getHotelId(),HotelDto.class);
+//            // se obtinen el hotel
+//            HotelDto hotelDto=forEntity.getBody();
 //            logger.info("Respuesta con codigo de estado : {}",forEntity.getStatusCode());
-//
-//            return calificacion;
-//        }).collect(Collectors.toList());
-//
-       usuario.setCalificaciones(calificacionesDelUsuario);
+            //--- fin rest template
+            // ++++se implementa Feing
+                    HotelDto hotelDto=   hotelServiceFeing.getHotel(calificacion.getHotelId());
+            // ++++ fin feing
+
+            calificacion.setHotel(hotelDto);
+            return calificacion;
+        }).collect(Collectors.toList());
+
+       usuario.setCalificaciones(calificaciones);
 
         return usuario;
 
