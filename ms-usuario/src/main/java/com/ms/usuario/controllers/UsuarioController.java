@@ -1,6 +1,6 @@
 package com.ms.usuario.controllers;
 
-import com.ms.usuario.entity.Usuario;
+import com.ms.usuario.model.entity.Usuario;
 import com.ms.usuario.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

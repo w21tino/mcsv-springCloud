@@ -1,6 +1,6 @@
 package com.ms.usuario.service;
 
-import com.ms.usuario.entity.Usuario;
+import com.ms.usuario.model.entity.Usuario;
 
 import java.util.List;
 

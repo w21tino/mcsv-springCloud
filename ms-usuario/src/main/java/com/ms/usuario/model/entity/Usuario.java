@@ -1,14 +1,14 @@
-package com.ms.usuario.entity;
+package com.ms.usuario.model.entity;
 
-import jakarta.persistence.Entity;
+import com.ms.usuario.model.dto.CalificacionDto;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -31,5 +31,7 @@ public class Usuario {
     @Column(name = "informacion")
     private String informacion;
 
+    @Transient
+    private List<CalificacionDto> calificaciones = new ArrayList<>();
 
 }
