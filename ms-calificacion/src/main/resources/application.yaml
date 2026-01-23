@@ -4,6 +4,9 @@ server:
   port: 8083
 
 spring:
+  config:
+    enabled: false
+    import: optional:configserver:instead
 
   application:
     name: ms-calificacion

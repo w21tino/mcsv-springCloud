@@ -1,0 +1,69 @@
+
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ms-usuario
+  config:
+    import: optional:configserver:http://localhost:8085
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ms_usuarios
+    username: root
+    password: admin123
+    driver: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+    enpoints:
+      web:
+        exposure:
+          include: health
+    enpoint:
+      health:
+        show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      ratingHotelBreaker:
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 10
+        failureRateThreshold: 50
+        minimumNumberOfCalls: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 6s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 10
+        slidingWindowType: COUNT_BASED
+
+    retry:
+      instances:
+        ratingHotelService:
+          max-attempts: 3
+          wait-duration: 5s
+#  config:
+#    import: configserver:http://localhost:8085
+#  profiles:
+#    active: pro
+
+#eureka:
+#  instance:
+#    prefer-ip-address: true
+#  client:
+#    fetch-registry: true
+#    register-with-eureka: true
+#    service-url:
+
+#      defaultZone: http://localhost:8761/eureka
